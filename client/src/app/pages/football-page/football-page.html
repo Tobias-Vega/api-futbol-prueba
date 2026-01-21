@@ -1,0 +1,97 @@
+<div class="football-container">
+  <header class="header">
+    <h1>Partidos de Fútbol - Resultados en Tiempo Real</h1>
+  </header>
+
+  <!-- Selector de Fecha -->
+  <div class="date-selector">
+    <button class="date-btn" (click)="goToPreviousDay()">
+      <span class="arrow">←</span>
+      <span class="date-label">Día anterior</span>
+    </button>
+    
+    <div class="current-date">
+      <div class="date-display">{{ getFormattedDate() }}</div>
+      @if (!isToday()) {
+        <button class="today-btn" (click)="goToToday()">Ir a Hoy</button>
+      }
+    </div>
+    
+    <button class="date-btn" (click)="goToNextDay()">
+      <span class="date-label">Día siguiente</span>
+      <span class="arrow">→</span>
+    </button>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading-container">
+      <div class="loading-spinner"></div>
+      <p>Cargando partidos...</p>
+    </div>
+  }
+
+  @if (!isLoading() && competitionGroups().length > 0) {
+    @for (group of competitionGroups(); track group.competition.id) {
+      <div class="competition-section">
+        <!-- Liga/Competición -->
+        <div class="league-header">
+          <img [src]="group.competition.emblem" [alt]="group.competition.name" class="league-logo" />
+          <span class="league-name">{{ group.competition.name }}</span>
+        </div>
+
+        <!-- Partidos de esta competición -->
+        @for (match of group.matches; track match.id) {
+          <div class="match-card">
+            <!-- Estado del partido (izquierda) -->
+            <div class="match-status">
+              @if (match.status === 'TIMED' || match.status === 'SCHEDULED') {
+                <div class="status-time">{{ getMatchStatus(match) }}</div>
+              }
+              @if (isLive(match)) {
+                <div class="status-live">
+                  <span class="live-indicator">●</span>
+                  <span class="minute">En vivo</span>
+                </div>
+              }
+              @if (isHalfTime(match)) {
+                <div class="status-ht">HT</div>
+              }
+              @if (isFinished(match)) {
+                <div class="status-ft">FT</div>
+              }
+            </div>
+
+            <!-- Equipos y resultado -->
+            <div class="match-details">
+              <!-- Equipo Local -->
+              <div class="team home">
+                <span class="team-name">{{ match.homeTeam.shortName }}</span>
+                <img
+                  [src]="match.homeTeam.crest"
+                  [alt]="match.homeTeam.name"
+                  class="team-logo"
+                />
+              </div>
+
+              <!-- Resultado -->
+              <div class="score">
+                <span class="score-value">{{ getScore(match) }}</span>
+              </div>
+
+              <!-- Equipo Visitante -->
+              <div class="team away">
+                <img
+                  [src]="match.awayTeam.crest"
+                  [alt]="match.awayTeam.name"
+                  class="team-logo"
+                />
+                <span class="team-name">{{ match.awayTeam.shortName }}</span>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  }
+</div>
+
