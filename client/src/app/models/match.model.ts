@@ -1,3 +1,17 @@
+// Enums para estados del partido
+export enum MatchStatus {
+  TIMED = 'TIMED',
+  SCHEDULED = 'SCHEDULED',
+  IN_PLAY = 'IN_PLAY',
+  PAUSED = 'PAUSED',
+  FINISHED = 'FINISHED',
+  POSTPONED = 'POSTPONED',
+  CANCELLED = 'CANCELLED',
+  SUSPENDED = 'SUSPENDED',
+  AWARDED = 'AWARDED'
+}
+
+// Interfaces básicas
 export interface Area {
   id: number;
   name: string;
@@ -21,17 +35,16 @@ export interface Team {
   crest: string;
 }
 
+export interface ScoreDetail {
+  home: number | null;
+  away: number | null;
+}
+
 export interface Score {
   winner: string | null;
   duration: string;
-  fullTime: {
-    home: number | null;
-    away: number | null;
-  };
-  halfTime: {
-    home: number | null;
-    away: number | null;
-  };
+  fullTime: ScoreDetail;
+  halfTime: ScoreDetail;
 }
 
 export interface Match {
@@ -39,7 +52,7 @@ export interface Match {
   competition: Competition;
   id: number;
   utcDate: string;
-  status: string;
+  status: MatchStatus | string;
   matchday: number;
   stage: string;
   homeTeam: Team;
@@ -47,6 +60,7 @@ export interface Match {
   score: Score;
 }
 
+// Interfaces de respuesta
 export interface MatchesResponse {
   matches: Match[];
 }

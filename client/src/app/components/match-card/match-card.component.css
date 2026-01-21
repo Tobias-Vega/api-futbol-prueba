@@ -1,0 +1,140 @@
+.match-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background-color: white;
+  border-bottom: 1px solid #e2e8f0;
+  transition: all 0.2s ease;
+}
+
+.match-card:hover {
+  background-color: #f8fafc;
+  transform: translateX(4px);
+}
+
+.match-card:last-child {
+  border-bottom: none;
+  border-radius: 0 0 12px 12px;
+}
+
+.match-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 80px;
+}
+
+.status-time {
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.status-live,
+.status-ht,
+.status-ft {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-live {
+  background-color: #ef4444;
+  color: white;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.status-ht {
+  background-color: #f59e0b;
+  color: white;
+}
+
+.status-ft {
+  background-color: #64748b;
+  color: white;
+}
+
+.match-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 15px;
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.team.home {
+  justify-content: flex-end;
+}
+
+.team.away {
+  justify-content: flex-start;
+}
+
+.team-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.team-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.score {
+  min-width: 60px;
+  text-align: center;
+}
+
+.score-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+@media (max-width: 768px) {
+  .match-card {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .match-status {
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .match-details {
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .team {
+    width: 100%;
+    justify-content: center !important;
+  }
+}

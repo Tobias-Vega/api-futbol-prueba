@@ -1,0 +1,18 @@
+<div class="date-selector">
+  <button class="date-btn" (click)="onPreviousDay()">
+    <span class="arrow">←</span>
+    <span class="date-label">Día anterior</span>
+  </button>
+  
+  <div class="current-date">
+    <div class="date-display">{{ currentDate() }}</div>
+    @if (showTodayButton()) {
+      <button class="today-btn" (click)="onToday()">Ir a Hoy</button>
+    }
+  </div>
+  
+  <button class="date-btn" (click)="onNextDay()">
+    <span class="date-label">Día siguiente</span>
+    <span class="arrow">→</span>
+  </button>
+</div>
